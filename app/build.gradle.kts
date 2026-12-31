@@ -12,8 +12,18 @@ android {
         applicationId = "de.foxobd"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 3 + (System.getenv("GITHUB_RUN_NUMBER")?.toInt() ?: 0)
+        versionName = "0.4.0"
+    }
+
+    // Fester Schlüssel, damit sich neue Versionen einfach über die alte installieren lassen
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("fox-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
 
     buildTypes {

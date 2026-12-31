@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import de.foxobd.lizenz.LizenzSperre
 import de.foxobd.ui.FoxApp
 import de.foxobd.ui.FoxTheme
 
@@ -16,7 +17,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             FoxTheme {
-                FoxApp(viewModel)
+                LizenzSperre { FoxApp(viewModel) }
             }
         }
     }
